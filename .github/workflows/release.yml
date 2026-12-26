@@ -30,7 +30,10 @@ jobs:
         run: python -u scripts/release.py --output dist
       - name: Passende Anleitung beilegen
         shell: pwsh
-        run: Copy-Item -LiteralPath 'docs/TS3-Kanalansage-${{ steps.version.outputs.value }}-Anleitung.pdf' -Destination dist
+        run: |
+          $pdf = "docs/TS3-Kanalansage-${{ steps.version.outputs.value }}-Anleitung.pdf"
+          if ((git hash-object --no-filters $pdf) -ne (git rev-parse "HEAD:$pdf")) {throw 'PDF weicht vom Git-Original ab'}
+          Copy-Item -LiteralPath $pdf -Destination dist
       - uses: actions/upload-artifact@v4
         with:
           name: kanalansage
@@ -56,3 +59,25 @@ jobs:
           gh release create "v$VERSION" "dist/TS3-Kanalansage-$VERSION-Win64.ts3_plugin" "dist/TS3-Kanalansage-$VERSION-Anleitung.pdf" \
             --repo "$REPOSITORY" --target "$REVISION" --title "TS3-Kanalansage $VERSION" \
             --notes "Windows 64 Bit · TeamSpeak 3.6.x. Das Add-on per Doppelklick installieren. Neu in 0.7.0 sind optionale Abgangsansagen, deutsche und englische Ansagen, der Import eigener Piper-Stimmen und ein dunkles Einstellungsfenster."
+
+  anleitung:
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Anleitung v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PDF im Release aktualisieren und Download vergleichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -nE 's/^Version = ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p' package.ini)
+          test -n "$version"
+          pdf="TS3-Kanalansage-$version-Anleitung.pdf"
+          test "$(git hash-object --no-filters "docs/$pdf")" = "$(git rev-parse "HEAD:docs/$pdf")"
+          gh release view "v$version" >/dev/null
+          gh release upload "v$version" "docs/$pdf" --clobber
+          gh release download "v$version" --pattern "$pdf" --dir "$RUNNER_TEMP"
+          cmp "docs/$pdf" "$RUNNER_TEMP/$pdf"
