@@ -1,0 +1,42 @@
+#include <windows.h>
+#include "dialog.h"
+#pragma code_page(65001)
+ID_MELDUNGEN_DIALOG DIALOGEX 0, 0, 287, 155
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Kanalansage · TeamSpeak-Meldungen"
+FONT 9, "Segoe UI"
+BEGIN
+    AUTOCHECKBOX "&Doppelte Beitrittsansagen abschalten", ID_MELDUNGEN_AKTIV, 8, 8, 270, 14, WS_TABSTOP
+    LTEXT "Sound Pack für euren Server", -1, 8, 28, 268, 11
+    COMBOBOX ID_MELDUNGEN_PAKET, 8, 42, 270, 110, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Ist im Server-Favoriten ein eigenes Sound Pack eingestellt, wähle es hier. Die Änderung gilt für alle Server mit diesem Pack.", -1, 8, 62, 270, 30
+    LTEXT "", ID_MELDUNGEN_STATUS, 8, 95, 270, 36
+    DEFPUSHBUTTON "Speichern", IDOK, 162, 134, 56, 15
+    PUSHBUTTON "Abbrechen", IDCANCEL, 222, 134, 56, 15
+END
+ID_STIMME_DIALOG DIALOGEX 0, 0, 248, 99
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Kanalansage · Stimme auswählen"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Stimme für deine Ansagen", -1, 8, 8, 142, 11
+    COMBOBOX ID_STIMME_LISTE, 8, 22, 232, 90, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "Hörprobe", ID_STIMME_PROBE, 8, 44, 58, 15
+    LTEXT "", ID_STIMME_STATUS, 72, 46, 167, 24
+    DEFPUSHBUTTON "Speichern", IDOK, 124, 77, 56, 15
+    PUSHBUTTON "Abbrechen", IDCANCEL, 184, 77, 56, 15
+END
+ID_RUFNAME_DIALOG DIALOGEX 0, 0, 258, 121
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Kanalansage · Rufname"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", ID_SPIELER, 8, 7, 240, 13, SS_NOPREFIX
+    LTEXT "", ID_AUTOMATISCH, 8, 23, 240, 14, SS_NOPREFIX
+    LTEXT "&Dein Rufname für diese Person", -1, 8, 42, 240, 10
+    EDITTEXT ID_RUFNAME, 8, 54, 242, 14, ES_AUTOHSCROLL
+    LTEXT "Nach Gehör schreiben, z. B. „Maik“ für „Mike“.", -1, 8, 73, 240, 11
+    LTEXT "Leer lassen für die automatische Ansage.", -1, 8, 86, 240, 10
+    DEFPUSHBUTTON "Speichern", IDOK, 139, 102, 54, 14
+    PUSHBUTTON "Abbrechen", IDCANCEL, 196, 102, 54, 14
+END

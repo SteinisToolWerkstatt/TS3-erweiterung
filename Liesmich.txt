@@ -1,0 +1,97 @@
+Kanalansage 0.6.0 für TeamSpeak 3
+Windows 64 Bit · TS3 3.6.x · Plugin-API 26
+
+Installation
+
+1. TS3-Kanalansage-0.6.0-Win64.ts3_plugin doppelt anklicken und im
+   TeamSpeak-Paketinstallationsprogramm installieren.
+   Falls Windows nach einer App fragt, im TeamSpeak-3-Installationsordner
+   package_inst.exe auswählen.
+2. TS3 nach der Installation neu starten. Unter Extras > Optionen >
+   Erweiterungen > Plugins bei Bedarf „Kanalansage“ aktivieren.
+3. Mit einem Server verbinden und im TS3-Chat /kanalansage test eingeben.
+   Du hörst „Max ist da.“ über das Wiedergabegerät dieser TS3-Verbindung.
+   Danach kann jemand aus einem anderen Channel zu dir wechseln.
+
+Stimme auswählen
+
+Im TS3-Chat /kanalansage stimme eingeben oder den Eintrag „Stimme auswählen ...“
+im globalen Plugin-Menü „Kanalansage“ öffnen. Du kannst Karlsson, Karlssina,
+Thorsten und Thorsina wählen. Karlssina und Thorsina verändern Tonhöhe und
+Stimmklang der jeweiligen Originalstimme. Mit „Hörprobe“ hörst du auf dem
+verbundenen Server „Kevin ist da.“ Erst „Speichern“ übernimmt die Auswahl.
+Neue Installationen starten mit Karlsson. Alle Stimmen laufen lokal.
+
+Rufnamen wählen
+
+Klicke in der TS3-Teilnehmerliste mit der rechten Maustaste auf eine Person.
+Im Plugin-Menü „Kanalansage“ findest du „Rufnamen festlegen ...“. Trage
+deinen Wunschnamen ein und klicke auf „Speichern“. Über „Ansage anhören“
+kannst du die Aussprache sofort testen, auch wenn die Person schon da ist.
+Du kannst mit der Schreibweise die Aussprache beeinflussen. Soll „Mike“
+englisch klingen, trage „Maik“ ein. Speichere den Rufnamen und wähle
+„Ansage anhören“. So hörst du mit deiner ausgewählten Stimme, ob die
+Betonung passt. Bei Bedarf kannst du die Schreibweise weiter anpassen.
+
+Die Zuordnung liegt in kanalansage-namen.ini in deinem TS3-Profil und folgt
+der TeamSpeak-Identität der Person. Zwei Teilnehmer namens Marco können bei
+dir unterschiedliche Rufnamen haben. Bei einer neuen Identität legst du den
+Rufnamen erneut fest. Zum Zurücksetzen das Eingabefeld leeren und speichern.
+
+Ohne eigenen Eintrag nimmt das Plugin den Namen hinter dem ersten | oder /.
+So können Leute mit „Pilot | Kevin“ selbst einen Namen für alle vorschlagen,
+die diese Plugin-Version verwenden. Eine lokale Auswahl hat immer Vorrang.
+Ohne Zusatz wird der Pilotenname gesprochen. Führende [Corp]-Tags entfallen,
+Unterstriche werden zu Leerzeichen, die Verzierung oO…Oo wird entfernt.
+Ziffern bleiben erhalten, bis du einen eigenen Rufnamen vergibst.
+
+Beispiele
+  [XYNO] PinkPanther86 | Kevin        Kevin ist da.
+  [XYNO] Cpt_Dreca /Marco             Marco ist da.
+  [XYNO] Pablo2708, Rufname „Pablo“   Pablo ist da.
+
+Mit /kanalansage test [XYNO] PinkPanther86 | Kevin hörst du die automatische
+Ansage für den eingegebenen Text. Zum Test einer gespeicherten Zuordnung
+benutze „Ansage anhören“ bei der betreffenden Person.
+
+Doppelte TeamSpeak-Meldungen automatisch abschalten
+
+Das Add-on schaltet im gewählten Sound Pack fünf TS3-Meldungen aus, damit du
+bei Beitritten nur die Namensansage hörst: direkter Verbindungsaufbau in
+deinen Channel, beide Varianten für Channelwechsel und beide für Verschieben.
+Nach der Installation TS3 mit dem aktivierten Add-on starten, einmal vollständig
+beenden und erneut öffnen. Die Einstellung ist für das Standard-Sound-Pack aktiv.
+
+Unter /kanalansage meldungen oder im Plugin-Menü „TeamSpeak-Meldungen ...“
+kannst du das Sound Pack auswählen, das im Server-Favoriten hinterlegt ist.
+Die Änderungen gelten für alle Server mit diesem Pack. Zum Zurücksetzen den
+Haken „Doppelte Beitrittsansagen abschalten“ entfernen, speichern und TS3
+vollständig beenden. Das Add-on stellt nur seine eigenen Änderungen zurück.
+Möchtest du die Meldungen nach der Deinstallation wieder hören, setze sie
+vorher auf diesem Weg zurück. Bei Problemen findest du Details in
+kanalansage-meldungen.log im TS3-Profil.
+
+Was du hörst
+
+Die gewählte deutsche Piper-Stimme sagt „<Rufname> ist da.“
+Sie spricht auch bisher unbekannte Namen. Die Aussprache von Fantasienamen
+und Sonderzeichen kann vom gewünschten Rufnamen abweichen. Die Stimme läuft
+auf deiner CPU. Andere im Channel hören die Ansage nur, wenn sie das Plugin
+selbst einsetzen oder dein Mikrofon den Lautsprecher aufnimmt.
+
+Die Ansage berücksichtigt direkte Beitritte, normale Channel-Wechsel und
+das Verschieben durch einen Moderator. Beim eigenen Wechsel, beim Verlassen
+oder bei einem Wechsel zwischen fremden Channels bleibt sie still. Mehrere
+Beitritte werden nacheinander angesagt. Der eigene Beitritt löst keine
+Vorstellungsrunde für die schon anwesenden Teilnehmer aus.
+
+Wenn der Test still bleibt
+
+Prüfe zuerst die Verbindung, das aktive Plugin und die TS3-Wiedergabe.
+Im Client-Protokoll (Strg+L) meldet „Kanalansage“, wenn die Stimme oder
+die Wiedergabe fehlschlägt. Bei fehlenden MSVCP140-/VCRUNTIME140-Dateien
+hilft die Microsoft Visual C++ Redistributable (x64):
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+Zum Entfernen unter Erweiterungen das Plugin deinstallieren und TS3 neu
+starten.

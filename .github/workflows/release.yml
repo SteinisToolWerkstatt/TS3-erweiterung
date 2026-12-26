@@ -1,0 +1,58 @@
+name: Windows-Add-on veröffentlichen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release v')
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: version
+        shell: pwsh
+        run: |
+          $line = Select-String -Path package.ini -Pattern '^Version = (\d+\.\d+\.\d+)$'
+          if (-not $line) {throw 'Ungültige Paketversion'}
+          "value=$($line.Matches[0].Groups[1].Value)" >> $env:GITHUB_OUTPUT
+      - name: Paket bauen und testen
+        run: python -u scripts/release.py --output dist
+      - name: Passende Anleitung beilegen
+        shell: pwsh
+        run: Copy-Item -LiteralPath 'docs/TS3-Kanalansage-${{ steps.version.outputs.value }}-Anleitung.pdf' -Destination dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kanalansage
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kanalansage
+          path: dist
+      - name: GitHub Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REVISION: ${{ github.sha }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "dist/TS3-Kanalansage-$VERSION-Win64.ts3_plugin" "dist/TS3-Kanalansage-$VERSION-Anleitung.pdf" \
+            --repo "$REPOSITORY" --target "$REVISION" --title "TS3-Kanalansage $VERSION" \
+            --notes "Windows 64 Bit · TeamSpeak 3.6.x. Das Add-on per Doppelklick installieren. Die PDF erklärt Stimmen, Rufnamen und TeamSpeak-Meldungen."

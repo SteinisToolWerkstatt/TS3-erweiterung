@@ -1,0 +1,36 @@
+Kanalansage 0.6.0 · Komponenten
+
+Plugin und Integration: Marco & Sam.
+TeamSpeak 3 Client Plugin SDK, API 26, Header nur beim Kompilieren.
+https://github.com/teamspeak/ts3client-pluginsdk/tree/26
+
+Piper für Windows x64, Stand 2023.11.14-2 (MIT).
+https://github.com/rhasspy/piper/releases/tag/2023.11.14-2
+https://github.com/rhasspy/piper-phonemize
+Die mitgelieferten Runtime-Dateien stammen aus piper_windows_amd64.zip.
+
+Deutsche Stimme: Thorsten Müller, de_DE-thorsten-medium, Piper Voices v1.0.0.
+Das ONNX-Modell entspricht der vom Sprecher veröffentlichten MIT-Fassung.
+SHA-256: 7e64762d8e5118bb578f2eea6207e1a35a8e0c30595010b666f983fc87bb7819
+https://huggingface.co/Thorsten-Voice/Piper/blob/main/de_DE-thorsten-medium.onnx
+https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/de/de_DE/thorsten/medium
+Die Modellkarte und Hinweise des Sprechers liegen bei.
+
+Deutsche Stimme Karlsson, de_DE-karlsson-low, Piper Voices v1.0.0.
+Deutsche Aufnahmen aus dem M-AILABS Speech Dataset. Modellkarte liegt bei.
+https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/de/de_DE/karlsson/low
+https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/
+
+Karlssina und Thorsina sind lokal verarbeitete Varianten dieser beiden Stimmen.
+WORLD (M. Morise), Version c794856b537758a3d300757db2e5e31685a822c2.
+https://github.com/mmorise/World/tree/c794856b537758a3d300757db2e5e31685a822c2
+Lizenztext im Ordner lizenzen.
+
+ONNX Runtime 1.14.1 (MIT) und Hinweise zu eingebundenen Komponenten:
+https://github.com/microsoft/onnxruntime/tree/v1.14.1
+eSpeak NG (GPL), Piper-Fork, mit Quellarchiv und Lizenztext:
+https://github.com/rhasspy/espeak-ng/tree/0f65aa301e0d6bae5e172cc74197d32a6182200f
+LLVM-MinGW/LLVM, fmt, spdlog und nlohmann/json: Lizenztexte im Ordner lizenzen.
+
+Meldungshelfer: SQLite 3.50.4, statisch eingebunden.
+https://www.sqlite.org/2025/sqlite-amalgamation-3500400.zip
