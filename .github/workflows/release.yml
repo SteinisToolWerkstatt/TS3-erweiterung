@@ -55,4 +55,4 @@ jobs:
         run: |
           gh release create "v$VERSION" "dist/TS3-Kanalansage-$VERSION-Win64.ts3_plugin" "dist/TS3-Kanalansage-$VERSION-Anleitung.pdf" \
             --repo "$REPOSITORY" --target "$REVISION" --title "TS3-Kanalansage $VERSION" \
-            --notes "Windows 64 Bit · TeamSpeak 3.6.x. Das Add-on per Doppelklick installieren. Die PDF erklärt Stimmen, Rufnamen und TeamSpeak-Meldungen."
+            --notes "Windows 64 Bit · TeamSpeak 3.6.x. Das Add-on per Doppelklick installieren. Neu in 0.7.0 sind optionale Abgangsansagen, deutsche und englische Ansagen, der Import eigener Piper-Stimmen und ein dunkles Einstellungsfenster."

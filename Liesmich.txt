@@ -1,9 +1,9 @@
-Kanalansage 0.6.0 für TeamSpeak 3
+Kanalansage 0.7.0 für TeamSpeak 3
 Windows 64 Bit · TS3 3.6.x · Plugin-API 26
 
 Installation
 
-1. TS3-Kanalansage-0.6.0-Win64.ts3_plugin doppelt anklicken und im
+1. TS3-Kanalansage-0.7.0-Win64.ts3_plugin doppelt anklicken und im
    TeamSpeak-Paketinstallationsprogramm installieren.
    Falls Windows nach einer App fragt, im TeamSpeak-3-Installationsordner
    package_inst.exe auswählen.
@@ -22,6 +22,17 @@ Stimmklang der jeweiligen Originalstimme. Mit „Hörprobe“ hörst du auf dem
 verbundenen Server „Kevin ist da.“ Erst „Speichern“ übernimmt die Auswahl.
 Neue Installationen starten mit Karlsson. Alle Stimmen laufen lokal.
 
+Unter Ansagesprache kannst du Englisch wählen. Mit LJ Speech hörst du
+„Marco joined“ und „Marco left“. Mit „Verlassen des Kanals ansagen“ schaltest
+du Abgänge ein. Der Haken ist zunächst aus. Speichern übernimmt die Auswahl.
+
+Piper-Stimme importieren
+
+Wähle die deutsche oder englische .onnx-Datei. Die zugehörige .onnx.json
+muss im selben Ordner liegen. Das Add-on prüft beide mit einer Testansage,
+kopiert sie ins TS3-Profil und wählt die passende Sprache vor. Klicke
+auf Speichern, um die importierte Stimme für deine Ansagen zu verwenden.
+
 Rufnamen wählen
 
 Klicke in der TS3-Teilnehmerliste mit der rechten Maustaste auf eine Person.
@@ -32,6 +43,8 @@ Du kannst mit der Schreibweise die Aussprache beeinflussen. Soll „Mike“
 englisch klingen, trage „Maik“ ein. Speichere den Rufnamen und wähle
 „Ansage anhören“. So hörst du mit deiner ausgewählten Stimme, ob die
 Betonung passt. Bei Bedarf kannst du die Schreibweise weiter anpassen.
+
+Für Joe kannst du bei einer deutschen Stimme „Dschoe“ eintragen.
 
 Die Zuordnung liegt in kanalansage-namen.ini in deinem TS3-Profil und folgt
 der TeamSpeak-Identität der Person. Zwei Teilnehmer namens Marco können bei
@@ -73,15 +86,15 @@ kanalansage-meldungen.log im TS3-Profil.
 
 Was du hörst
 
-Die gewählte deutsche Piper-Stimme sagt „<Rufname> ist da.“
+Je nach Ansagesprache hörst du „<Rufname> ist da“ oder „<Rufname> joined“.
 Sie spricht auch bisher unbekannte Namen. Die Aussprache von Fantasienamen
 und Sonderzeichen kann vom gewünschten Rufnamen abweichen. Die Stimme läuft
 auf deiner CPU. Andere im Channel hören die Ansage nur, wenn sie das Plugin
 selbst einsetzen oder dein Mikrofon den Lautsprecher aufnimmt.
 
 Die Ansage berücksichtigt direkte Beitritte, normale Channel-Wechsel und
-das Verschieben durch einen Moderator. Beim eigenen Wechsel, beim Verlassen
-oder bei einem Wechsel zwischen fremden Channels bleibt sie still. Mehrere
+das Verschieben durch einen Moderator. Beim eigenen Wechsel oder bei einem Wechsel
+zwischen fremden Channels bleibt sie still. Mehrere
 Beitritte werden nacheinander angesagt. Der eigene Beitritt löst keine
 Vorstellungsrunde für die schon anwesenden Teilnehmer aus.
 

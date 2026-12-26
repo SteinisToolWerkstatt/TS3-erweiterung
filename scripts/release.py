@@ -14,7 +14,15 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 VOICES = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/de/de_DE"
+ENGLISH = ("https://huggingface.co/rhasspy/piper-voices/resolve/"
+           "bae641dcb5a608cff81ccaf7ff018baaca1a33e1/en/en_US/ljspeech/medium")
 ASSETS = {
+    "en_US-ljspeech-medium.onnx": (f"{ENGLISH}/en_US-ljspeech-medium.onnx",
+                                  "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22"),
+    "en_US-ljspeech-medium.onnx.json": (f"{ENGLISH}/en_US-ljspeech-medium.onnx.json",
+                                       "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860"),
+    "LJ-Speech-MODEL_CARD.txt": (f"{ENGLISH}/MODEL_CARD",
+                                 "fbee1529c89d36b3fe76d7e9f3f832dce17f44900a52d76a9bda735654766b4d"),
     "sdk.zip": ("https://codeload.github.com/teamspeak/ts3client-pluginsdk/zip/refs/tags/26",
                 "f4e8a8bf4129f3cf7b1c11df66fcde39290ef4c6334fb59d50863b740baabc33"),
     "world.zip": ("https://codeload.github.com/mmorise/World/zip/c794856b537758a3d300757db2e5e31685a822c2",
@@ -82,12 +90,15 @@ def package(cache, output, work):
     notices = data / "lizenzen"
     shutil.copytree(ROOT / "third_party/notices", notices)
     shutil.copyfile(ROOT / "Komponenten.txt", notices / "Komponenten.txt")
+    shutil.copyfile(cache / "LJ-Speech-MODEL_CARD.txt", notices / "LJ-Speech.txt")
     for name in ["espeak-ng-source.zip", "onnxruntime_ThirdPartyNotices.txt"]:
         shutil.copyfile(cache / name, notices / name)
     shutil.copyfile(ROOT / "package.ini", stage / "package.ini")
     shutil.copyfile(ROOT / "Liesmich.txt", data / "Liesmich.txt")
     (data / "stimmen").mkdir()
     for suffix in [".onnx", ".onnx.json"]:
+        english = "en_US-ljspeech-medium" + suffix
+        shutil.copyfile(cache / english, data / "stimmen" / english)
         shutil.copyfile(cache / ("voice" + suffix), data / ("voice" + suffix))
         shutil.copyfile(cache / ("karlsson" + suffix), data / "stimmen" / ("karlsson" + suffix))
     with zipfile.ZipFile(cache / "runtime.zip") as runtime:

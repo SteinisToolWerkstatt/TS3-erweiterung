@@ -28,10 +28,12 @@ gilt auf allen Servern, die es verwenden.
 ## Stimmen und Rufnamen
 
 - Mit `/kanalansage stimme` kannst du **Karlsson, Karlssina, Thorsten und Thorsina** probehören und eine Stimme speichern.
+- Unter **Ansagesprache** gibt es Deutsch und Englisch. **LJ Speech** spricht „Marco joined“ und „Marco left“. **Verlassen des Kanals ansagen** aktiviert Abgänge und ist anfangs ausgeschaltet.
+- **Piper-Stimme importieren …** übernimmt ein deutsches oder englisches Modell aus einer lokalen `.onnx` samt gleichnamiger `.onnx.json`. Eine Test-Synthese prüft das Modell. Die importierte Stimme bleibt im Benutzerprofil.
 - Per **Rechtsklick auf eine Person → Kanalansage → Rufnamen festlegen** bestimmst du die Ansage für diese TS-Identität. Schreib den Rufnamen nach Gehör, etwa **Dschoe** für das englische *Joe*. Über **Ansage anhören** kannst du ihn testen.
 - Ohne persönlichen Rufnamen verwendet das Add-on den Namen hinter `|` oder `/`, sonst den Pilotennamen.
 
-Die [PDF-Anleitung](docs/TS3-Kanalansage-0.6.0-Anleitung.pdf) führt durch die Einrichtung und hilft bei typischen Fragen.
+Die [PDF-Anleitung](docs/TS3-Kanalansage-0.7.0-Anleitung.pdf) führt durch die Einrichtung und hilft bei typischen Fragen.
 
 ## Selbst bauen
 

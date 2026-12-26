@@ -7,6 +7,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -235,10 +236,43 @@ int main(int argc, char** argv) {
         SetThreadDesktop(previous);
     }
     if (desktop) CloseDesktop(desktop);
+    int completed = plays;
+    // Load the imported-voice catalog exactly as a subsequent TS3 session would.
+    auto model = fs::u8path(argv[1]).parent_path() / "kanalansage/stimmen/en_US-ljspeech-medium.onnx";
+    auto local = output / "kanalansage-stimmen/en/Local Test Voice";
+    fs::create_directories(local);
+    fs::copy_file(model,local/"voice.onnx");
+    std::ifstream originalConfig(fs::path(model.wstring()+L".json"), std::ios::binary);
+    std::string config((std::istreambuf_iterator<char>(originalConfig)), std::istreambuf_iterator<char>());
+    auto rateKey = config.find("\"sample_rate\"");
+    auto rateValue = config.find("22050", rateKey);
+    check(rateValue != std::string::npos, "English model sample rate");
+    config.replace(rateValue, 5, "24000"); // distinct from the bundled voice, to detect fallback
+    std::ofstream(local/"voice.onnx.json", std::ios::binary) << config;
+    check(WritePrivateProfileStringW(L"Ansage",L"Sprache",L"en",ini.c_str()), "store English");
+    check(WritePrivateProfileStringW(L"Ansage",L"StimmeEN",L"piper:Local Test Voice",ini.c_str()), "store imported voice");
+    check(WritePrivateProfileStringW(L"Ansage",L"Abgang",L"1",ini.c_str()), "enable departures");
+    move(10,3,7,5,1,"");
+    awaitPlays(++completed);
+    {
+        std::ifstream in(output / ("test-" + std::to_string(completed) + ".wav"), std::ios::binary);
+        uint32_t rate = 0;
+        in.seekg(24); in.read(reinterpret_cast<char*>(&rate), sizeof(rate));
+        check(in && rate == 24000, "English join uses the imported model");
+    }
+    auto timeout = symbol<void(*)(uint64,anyID,uint64,uint64,int,const char*)>(plugin,"ts3plugin_onClientMoveTimeoutEvent");
+    timeout(10,3,5,0,2,"timeout");
+    timeout(10,3,5,0,2,"duplicate");
+    awaitPlays(++completed);
+    check(WritePrivateProfileStringW(L"Ansage",L"Sprache",L"de",ini.c_str()), "restore German");
+    move(10,2,7,5,1,"");
+    awaitPlays(++completed);
+    move(10,2,5,7,1,"");
+    awaitPlays(++completed);
     command(10,"test");
     std::this_thread::sleep_for(100ms);
     shutdown(); // interrupt an in-flight synthesis and unload
-    check(plays == (testDialog ? 10 : 4) && !errors, "cancel during unload");
+    check(plays == completed && !errors, "cancel during unload");
     FreeLibrary(plugin);
     std::printf("API 26, names, menus, voice, joins, exclusions, reload, shutdown: OK. Dialog save/preview/reset: %s\n",
                 testDialog ? "OK" : "no isolated Windows desktop available");

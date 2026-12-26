@@ -31,7 +31,7 @@ try {
     if ($LASTEXITCODE) { throw 'Meldungshelfer-Build fehlgeschlagen.' }
     & $windres -c 65001 -i (Join-Path $PSScriptRoot 'src\dialog.rc') -o $resource -O coff
     if ($LASTEXITCODE) { throw 'Dialog-Build fehlgeschlagen.' }
-    & $Compiler @flags "-I$worldSrc" -shared -s (Join-Path $PSScriptRoot 'src\kanalansage.cpp') (Join-Path $PSScriptRoot 'src\voice_variant.cpp') @worldUnits $resource -o $dll -lole32 -luser32
+    & $Compiler @flags "-I$worldSrc" "-I$sqlite" -shared -s (Join-Path $PSScriptRoot 'src\kanalansage.cpp') (Join-Path $PSScriptRoot 'src\voice_variant.cpp') @worldUnits $sqliteObject $resource -o $dll -lole32 -luser32 -lgdi32 -lcomdlg32 -ldwmapi -luxtheme
     if ($LASTEXITCODE) { throw 'Plugin-Build fehlgeschlagen.' }
 } finally {
     if (Test-Path -LiteralPath $resource) { Remove-Item -LiteralPath $resource }

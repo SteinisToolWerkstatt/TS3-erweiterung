@@ -1,4 +1,4 @@
-Kanalansage 0.6.0 · Komponenten
+Kanalansage 0.7.0 · Komponenten
 
 Plugin und Integration: Marco & Sam.
 TeamSpeak 3 Client Plugin SDK, API 26, Header nur beim Kompilieren.
@@ -34,3 +34,6 @@ LLVM-MinGW/LLVM, fmt, spdlog und nlohmann/json: Lizenztexte im Ordner lizenzen.
 
 Meldungshelfer: SQLite 3.50.4, statisch eingebunden.
 https://www.sqlite.org/2025/sqlite-amalgamation-3500400.zip
+
+LJ Speech, englische Piper-Stimme en_US-ljspeech-medium. Die mitgelieferte Modellkarte nennt Quelle und Datensatz.
+https://huggingface.co/rhasspy/piper-voices/tree/bae641dcb5a608cff81ccaf7ff018baaca1a33e1/en/en_US/ljspeech/medium
